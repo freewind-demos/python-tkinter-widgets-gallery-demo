@@ -399,9 +399,11 @@ class WidgetGalleryApp:
 
     def _tab_dialogs(self, parent: ttk.Frame) -> None:
         """Tab6：系统对话框入口。"""
-        ttk.Label(parent, text="tkinter 内置对话框（点击按钮触发）", font=("", 14, "bold")).pack(
-            anchor=tk.W, pady=(0, 12)
-        )
+        ttk.Label(
+            parent,
+            text="tkinter 内置对话框（点击按钮触发）",
+            font=("", 14, "bold"),
+        ).grid(row=0, column=0, columnspan=2, sticky=tk.W, pady=(0, 12))
 
         buttons: list[tuple[str, str]] = [
             ("messagebox.showinfo", self._dialog_info),
@@ -414,20 +416,25 @@ class WidgetGalleryApp:
         ]
         for index, (label, handler) in enumerate(buttons):
             ttk.Button(parent, text=label, command=handler).grid(
-                row=index // 2,
+                row=1 + index // 2,
                 column=index % 2,
                 sticky=tk.W,
                 padx=8,
                 pady=6,
             )
 
+        toplevel_row = 1 + (len(buttons) + 1) // 2
         ttk.Label(
             parent,
             text="Toplevel 子窗口示例",
             font=("", 12, "bold"),
-        ).grid(row=4, column=0, columnspan=2, sticky=tk.W, pady=(16, 4))
+        ).grid(row=toplevel_row, column=0, columnspan=2, sticky=tk.W, pady=(16, 4))
         ttk.Button(parent, text="打开 Toplevel 弹窗", command=self._open_toplevel).grid(
-            row=5, column=0, sticky=tk.W, padx=8, pady=4
+            row=toplevel_row + 1,
+            column=0,
+            sticky=tk.W,
+            padx=8,
+            pady=4,
         )
 
     def _dialog_info(self) -> None:
